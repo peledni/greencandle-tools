@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Reference: Endpoints and Parameters | Greencandle Tools</title>
+<meta name="description" content="Every endpoint and query parameter for the 10 Greencandle APIs: jobs, stores, SEC EDGAR, DNS, RDAP, SEO, redirects, pricing pages and web extraction.">
+<link rel="canonical" href="https://greencandle-tools.nir-greencandle.workers.dev/api-reference">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Greencandle Tools">
+<meta property="og:title" content="API Reference: Endpoints and Parameters | Greencandle Tools">
+<meta property="og:description" content="Every endpoint and query parameter for the 10 Greencandle APIs: jobs, stores, SEC EDGAR, DNS, RDAP, SEO, redirects, pricing pages and web extraction.">
+<meta property="og:url" content="https://greencandle-tools.nir-greencandle.workers.dev/api-reference">
+<meta property="og:image" content="https://greencandle-tools.nir-greencandle.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Greencandle Tools: public data, ready to query">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcefdc">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Greencandle Tools</a>
+<nav aria-label="Main"><ul><li><a href="/#tools">Free tools</a></li><li><a href="/#feeds">Data feeds</a></li><li><a href="/#apis">APIs</a></li><li><a href="/#actors">Actors</a></li><li><a href="/#extension">Extension</a></li><li><a href="/api-reference" aria-current="page">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap doc"><h1>API reference</h1>
+<p class="lead">Every request goes to the RapidAPI host shown for that API, with <code>X-RapidAPI-Key</code> and <code>X-RapidAPI-Host</code> headers. For ready-made code, use the <a href="/#tools">request builder</a>.</p>
+<nav aria-label="APIs on this page"><ul class="toc"><li><a href="#ats-jobs">ATS Jobs &amp; Hiring Signals</a></li><li><a href="#store-intel">Shopify &amp; WooCommerce Store Intelligence</a></li><li><a href="#domain-dns">Domain, DNS &amp; Email Security</a></li><li><a href="#sec-edgar">SEC EDGAR Filings, Insider Trades &amp; Form D Funding</a></li><li><a href="#saas-pricing">SaaS Pricing &amp; Tech Stack</a></li><li><a href="#whois-rdap">WHOIS, RDAP &amp; Domain Lifecycle</a></li><li><a href="#web-extract">Web Article, Markdown &amp; Metadata Extractor</a></li><li><a href="#seo-audit">SEO, Sitemap &amp; Robots.txt Auditor</a></li><li><a href="#http-trace">HTTP Redirect Chain &amp; Header Tracer</a></li><li><a href="#brand-extract">Company Brand, Logo &amp; Social Links Extractor</a></li></ul></nav>
+<section class="ref" id="ats-jobs"><h2>ATS Jobs &amp; Hiring Signals</h2>
+<p>Host: <code>ats-jobs-hiring-signals.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/ats-jobs-hiring-signals">Open on RapidAPI</a></p><p>Identify the company with <code>board</code>, or with <code>ats</code> and <code>slug</code> together.</p>
+<h3><code><b>GET</b> /v1/ats/jobs</code></h3>
+<p>Normalized job listings, with filters.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/ats/jobs query parameters"><table><caption>/v1/ats/jobs query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>board</code></th><td>Optional</td><td>string</td><td>ATS board URL (Greenhouse, Lever, Ashby, SmartRecruiters) or &quot;ats:slug&quot; shorthand, e.g. greenhouse:stripe</td></tr>
+<tr><th scope="row"><code>ats</code></th><td>Optional</td><td>string</td><td>ATS provider (use together with slug) <span class="lim">(one of greenhouse, lever, ashby, smartrecruiters)</span></td></tr>
+<tr><th scope="row"><code>slug</code></th><td>Optional</td><td>string</td><td>Company board identifier on the ATS, e.g. stripe</td></tr>
+<tr><th scope="row"><code>keywords</code></th><td>Optional</td><td>string</td><td>Comma-separated keywords matched against title, department, location, tech and description (whole-word; trailing * = prefix)</td></tr>
+<tr><th scope="row"><code>workplaceType</code></th><td>Optional</td><td>string</td><td>Comma-separated: remote, hybrid, onsite, unknown</td></tr>
+<tr><th scope="row"><code>department</code></th><td>Optional</td><td>string</td><td>Comma-separated department filters</td></tr>
+<tr><th scope="row"><code>location</code></th><td>Optional</td><td>string</td><td>Comma-separated location filters</td></tr>
+<tr><th scope="row"><code>limit</code></th><td>Optional</td><td>integer</td><td>Jobs per page (BASIC max 25, paid plans max 100) <span class="lim">(default 25; max 100)</span></td></tr>
+<tr><th scope="row"><code>offset</code></th><td>Optional</td><td>integer</td><td>Number of jobs to skip <span class="lim">(default 0)</span></td></tr>
+<tr><th scope="row"><code>includeDescription</code></th><td>Optional</td><td>boolean</td><td>Include full description text (PRO+) <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+<h3><code><b>GET</b> /v1/ats/signals</code></h3>
+<p>Open roles, recent postings, remote ratio, team mix.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/ats/signals query parameters"><table><caption>/v1/ats/signals query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>board</code></th><td>Optional</td><td>string</td><td>ATS board URL (Greenhouse, Lever, Ashby, SmartRecruiters) or &quot;ats:slug&quot; shorthand, e.g. greenhouse:stripe</td></tr>
+<tr><th scope="row"><code>ats</code></th><td>Optional</td><td>string</td><td>ATS provider (use together with slug) <span class="lim">(one of greenhouse, lever, ashby, smartrecruiters)</span></td></tr>
+<tr><th scope="row"><code>slug</code></th><td>Optional</td><td>string</td><td>Company board identifier on the ATS, e.g. stripe</td></tr>
+</tbody></table></div>
+</section>
+<section class="ref" id="store-intel"><h2>Shopify &amp; WooCommerce Store Intelligence</h2>
+<p>Host: <code>shopify-woocommerce-store-intelligence.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/shopify-woocommerce-store-intelligence">Open on RapidAPI</a></p>
+<h3><code><b>GET</b> /v1/store/profile</code></h3>
+<p>Full store profile.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/store/profile query parameters"><table><caption>/v1/store/profile query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>url</code></th><td>Required</td><td>string</td><td>Store URL or domain</td></tr>
+<tr><th scope="row"><code>includeProducts</code></th><td>Optional</td><td>boolean</td><td>Include a sample of up to 50 products <span class="lim">(default false)</span></td></tr>
+<tr><th scope="row"><code>includeContacts</code></th><td>Optional</td><td>boolean</td><td>Include public business emails/phones found on the store site (PRO+) <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+<h3><code><b>GET</b> /v1/store/tech</code></h3>
+<p>Platform, apps and pixels only (PRO and up).</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/store/tech query parameters"><table><caption>/v1/store/tech query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>url</code></th><td>Required</td><td>string</td><td>Store URL or domain</td></tr>
+</tbody></table></div>
+</section>
+<section class="ref" id="domain-dns"><h2>Domain, DNS &amp; Email Security</h2>
+<p>Host: <code>domain-dns-email-security-api.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/domain-dns-email-security-api">Open on RapidAPI</a></p>
+<h3><code><b>GET</b> /v1/domain-intel/analyze</code></h3>
+<p>DNS, email security and web checks for one domain.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/domain-intel/analyze query parameters"><table><caption>/v1/domain-intel/analyze query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>domain</code></th><td>Required</td><td>string</td><td>Domain or URL; reduced to the host name, leading www. dropped</td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the 1 hour cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+<h3><code><b>POST</b> /v1/domain-intel/batch</code></h3>
+<p>The same for up to 20 domains.</p>
+<p>Send a JSON body with a <code>domains</code> array of up to 20 domains.</p><div class="code" data-tabs data-label="/v1/domain-intel/batch example"><div class="panel" id="domain-dns-batch-curl" data-lang="curl"><p class="lang">curl</p><pre tabindex="0"><code>curl -X POST &#x27;https://domain-dns-email-security-api.p.rapidapi.com/v1/domain-intel/batch&#x27; \
+  -H &#x27;X-RapidAPI-Key: YOUR_RAPIDAPI_KEY&#x27; \
+  -H &#x27;X-RapidAPI-Host: domain-dns-email-security-api.p.rapidapi.com&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;domains&quot;: [&quot;stripe.com&quot;, &quot;github.com&quot;]}&#x27;</code></pre></div></div>
+</section>
+<section class="ref" id="sec-edgar"><h2>SEC EDGAR Filings, Insider Trades &amp; Form D Funding</h2>
+<p>Host: <code>sec-edgar-filings-insider-trades-form-d-funding-api.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/sec-edgar-filings-insider-trades-form-d-funding-api">Open on RapidAPI</a></p><p>Company, filings and insider calls need one of <code>ticker</code>, <code>cik</code> or <code>q</code>.</p>
+<h3><code><b>GET</b> /v1/sec/company</code></h3>
+<p>Company profile and latest filings.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/sec/company query parameters"><table><caption>/v1/sec/company query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>ticker</code></th><td>Optional</td><td>string</td><td>Ticker symbol (BRK.B and BRK-B both work)</td></tr>
+<tr><th scope="row"><code>cik</code></th><td>Optional</td><td>string</td><td>SEC Central Index Key</td></tr>
+<tr><th scope="row"><code>q</code></th><td>Optional</td><td>string</td><td>Company name (used when ticker and cik are absent)</td></tr>
+<tr><th scope="row"><code>forms</code></th><td>Optional</td><td>string</td><td>Comma-separated form types for latestFilings <span class="lim">(default 10-K,10-Q,8-K,S-1,DEF 14A)</span></td></tr>
+<tr><th scope="row"><code>limit</code></th><td>Optional</td><td>integer</td><td>Maximum results to return <span class="lim">(default 10; max 50)</span></td></tr>
+</tbody></table></div>
+<h3><code><b>GET</b> /v1/sec/filings</code></h3>
+<p>Filings by form type, with 8-K item codes.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/sec/filings query parameters"><table><caption>/v1/sec/filings query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>ticker</code></th><td>Optional</td><td>string</td><td>Ticker symbol (BRK.B and BRK-B both work)</td></tr>
+<tr><th scope="row"><code>cik</code></th><td>Optional</td><td>string</td><td>SEC Central Index Key</td></tr>
+<tr><th scope="row"><code>q</code></th><td>Optional</td><td>string</td><td>Company name (used when ticker and cik are absent)</td></tr>
+<tr><th scope="row"><code>form</code></th><td>Optional</td><td>string</td><td>Comma-separated form types, e.g. 8-K or 10-K,10-Q. Omit for all forms</td></tr>
+<tr><th scope="row"><code>limit</code></th><td>Optional</td><td>integer</td><td>Maximum results to return <span class="lim">(default 20; max 100)</span></td></tr>
+<tr><th scope="row"><code>includeAmendments</code></th><td>Optional</td><td>boolean</td><td>Include amended filings <span class="lim">(default true)</span></td></tr>
+<tr><th scope="row"><code>days</code></th><td>Optional</td><td>integer</td><td>Filings from the last N days <span class="lim">(max 365)</span></td></tr>
+<tr><th scope="row"><code>from</code></th><td>Optional</td><td>string</td><td>Filed on or after (YYYY-MM-DD)</td></tr>
+<tr><th scope="row"><code>to</code></th><td>Optional</td><td>string</td><td>Filed on or before (YYYY-MM-DD)</td></tr>
+</tbody></table></div>
+<h3><code><b>GET</b> /v1/sec/insider</code></h3>
+<p>Form 4 owners and transactions.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/sec/insider query parameters"><table><caption>/v1/sec/insider query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>ticker</code></th><td>Optional</td><td>string</td><td>Ticker symbol (BRK.B and BRK-B both work)</td></tr>
+<tr><th scope="row"><code>cik</code></th><td>Optional</td><td>string</td><td>SEC Central Index Key</td></tr>
+<tr><th scope="row"><code>q</code></th><td>Optional</td><td>string</td><td>Company name (used when ticker and cik are absent)</td></tr>
+<tr><th scope="row"><code>limit</code></th><td>Optional</td><td>integer</td><td>Maximum results to return <span class="lim">(default 10; max 25)</span></td></tr>
+<tr><th scope="row"><code>forms</code></th><td>Optional</td><td>string</td><td>Any of 3, 4, 5 <span class="lim">(default 4)</span></td></tr>
+<tr><th scope="row"><code>details</code></th><td>Optional</td><td>boolean</td><td>Fetch and parse each Form 4 XML <span class="lim">(default true)</span></td></tr>
+<tr><th scope="row"><code>days</code></th><td>Optional</td><td>integer</td><td>Filings from the last N days <span class="lim">(max 365)</span></td></tr>
+<tr><th scope="row"><code>from</code></th><td>Optional</td><td>string</td><td>Filed on or after (YYYY-MM-DD)</td></tr>
+<tr><th scope="row"><code>to</code></th><td>Optional</td><td>string</td><td>Filed on or before (YYYY-MM-DD)</td></tr>
+</tbody></table></div>
+<h3><code><b>GET</b> /v1/sec/form-d</code></h3>
+<p>Recent Form D private placements.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/sec/form-d query parameters"><table><caption>/v1/sec/form-d query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>q</code></th><td>Optional</td><td>string</td><td>Full-text search (industry, company keyword, city)</td></tr>
+<tr><th scope="row"><code>days</code></th><td>Optional</td><td>integer</td><td>Filings from the last N days <span class="lim">(max 365)</span></td></tr>
+<tr><th scope="row"><code>from</code></th><td>Optional</td><td>string</td><td>Filed on or after (YYYY-MM-DD)</td></tr>
+<tr><th scope="row"><code>to</code></th><td>Optional</td><td>string</td><td>Filed on or before (YYYY-MM-DD)</td></tr>
+<tr><th scope="row"><code>limit</code></th><td>Optional</td><td>integer</td><td>Maximum results to return <span class="lim">(default 25; max 50)</span></td></tr>
+<tr><th scope="row"><code>state</code></th><td>Optional</td><td>string</td><td>Comma-separated two-letter states (business or incorporation)</td></tr>
+<tr><th scope="row"><code>excludeFunds</code></th><td>Optional</td><td>boolean</td><td>Skip pooled investment funds <span class="lim">(default false)</span></td></tr>
+<tr><th scope="row"><code>details</code></th><td>Optional</td><td>boolean</td><td>Parse primary_doc.xml for amounts, investors and people <span class="lim">(default true)</span></td></tr>
+<tr><th scope="row"><code>includeAmendments</code></th><td>Optional</td><td>boolean</td><td>Include amended filings <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="ref" id="saas-pricing"><h2>SaaS Pricing &amp; Tech Stack</h2>
+<p>Host: <code>saas-pricing-tech-stack-api.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/saas-pricing-tech-stack-api">Open on RapidAPI</a></p>
+<h3><code><b>GET</b> /v1/pricing-intel/extract</code></h3>
+<p>Pricing plans and tech stack.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/pricing-intel/extract query parameters"><table><caption>/v1/pricing-intel/extract query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>url</code></th><td>Required</td><td>string</td><td>SaaS domain or pricing page URL</td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the 6 hour cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+<h3><code><b>GET</b> /v1/pricing-intel/stack</code></h3>
+<p>Tech stack only.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/pricing-intel/stack query parameters"><table><caption>/v1/pricing-intel/stack query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>url</code></th><td>Required</td><td>string</td><td>SaaS domain or pricing page URL</td></tr>
+</tbody></table></div>
+</section>
+<section class="ref" id="whois-rdap"><h2>WHOIS, RDAP &amp; Domain Lifecycle</h2>
+<p>Host: <code>whois-rdap-domain-lifecycle-api.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/whois-rdap-domain-lifecycle-api">Open on RapidAPI</a></p>
+<h3><code><b>GET</b> /v1/rdap/domain</code></h3>
+<p>Registration data for one domain.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/rdap/domain query parameters"><table><caption>/v1/rdap/domain query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>domain</code></th><td>Required</td><td>string</td><td>Domain name or URL; scheme, path and www. are stripped, IDNs are converted to punycode</td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the response cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+<h3><code><b>POST</b> /v1/rdap/batch</code></h3>
+<p>Up to 15 domains per call.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/rdap/batch query parameters"><table><caption>/v1/rdap/batch query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the response cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div><p>Send a JSON body with a <code>domains</code> array of up to 15 domains.</p><div class="code" data-tabs data-label="/v1/rdap/batch example"><div class="panel" id="whois-rdap-batch-curl" data-lang="curl"><p class="lang">curl</p><pre tabindex="0"><code>curl -X POST &#x27;https://whois-rdap-domain-lifecycle-api.p.rapidapi.com/v1/rdap/batch&#x27; \
+  -H &#x27;X-RapidAPI-Key: YOUR_RAPIDAPI_KEY&#x27; \
+  -H &#x27;X-RapidAPI-Host: whois-rdap-domain-lifecycle-api.p.rapidapi.com&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;domains&quot;: [&quot;stripe.com&quot;, &quot;github.com&quot;]}&#x27;</code></pre></div></div>
+</section>
+<section class="ref" id="web-extract"><h2>Web Article, Markdown &amp; Metadata Extractor</h2>
+<p>Host: <code>web-article-markdown-metadata-extractor-api.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/web-article-markdown-metadata-extractor-api">Open on RapidAPI</a></p>
+<h3><code><b>GET</b> /v1/extract/markdown</code></h3>
+<p>Main content as Markdown and plain text.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/extract/markdown query parameters"><table><caption>/v1/extract/markdown query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>url</code></th><td>Required</td><td>string</td><td>Absolute http(s) URL of a public page (a bare domain gets https://). Private, loopback and internal hosts are rejected</td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the response cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+<h3><code><b>GET</b> /v1/extract/metadata</code></h3>
+<p>Open Graph, Twitter Card, JSON-LD and links.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/extract/metadata query parameters"><table><caption>/v1/extract/metadata query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>url</code></th><td>Required</td><td>string</td><td>Absolute http(s) URL of a public page (a bare domain gets https://). Private, loopback and internal hosts are rejected</td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the response cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="ref" id="seo-audit"><h2>SEO, Sitemap &amp; Robots.txt Auditor</h2>
+<p>Host: <code>seo-sitemap-robots-txt-auditor-api.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/seo-sitemap-robots-txt-auditor-api">Open on RapidAPI</a></p>
+<h3><code><b>GET</b> /v1/seo/audit</code></h3>
+<p>On-page audit for one URL.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/seo/audit query parameters"><table><caption>/v1/seo/audit query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>url</code></th><td>Required</td><td>string</td><td>Absolute http(s) URL of a public page (a bare domain gets https://). Private, loopback and internal hosts are rejected</td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the response cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+<h3><code><b>GET</b> /v1/seo/sitemap</code></h3>
+<p>robots.txt rules and XML sitemap check.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/seo/sitemap query parameters"><table><caption>/v1/seo/sitemap query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>domain</code></th><td>Required</td><td>string</td><td>Domain name or URL; scheme, path and www. are stripped, IDNs are converted to punycode</td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the response cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="ref" id="http-trace"><h2>HTTP Redirect Chain &amp; Header Tracer</h2>
+<p>Host: <code>http-redirect-chain-header-tracer-api.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/http-redirect-chain-header-tracer-api">Open on RapidAPI</a></p>
+<h3><code><b>GET</b> /v1/http/trace</code></h3>
+<p>Every redirect hop, with status and latency.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/http/trace query parameters"><table><caption>/v1/http/trace query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>url</code></th><td>Required</td><td>string</td><td>Absolute http(s) URL of a public page (a bare domain gets https://). Private, loopback and internal hosts are rejected</td></tr>
+<tr><th scope="row"><code>method</code></th><td>Optional</td><td>string</td><td>HTTP method to use <span class="lim">(default GET; one of GET, HEAD)</span></td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the response cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+<h3><code><b>GET</b> /v1/http/headers</code></h3>
+<p>Security header score, caching and CDN.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/http/headers query parameters"><table><caption>/v1/http/headers query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>url</code></th><td>Required</td><td>string</td><td>Absolute http(s) URL of a public page (a bare domain gets https://). Private, loopback and internal hosts are rejected</td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the response cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="ref" id="brand-extract"><h2>Company Brand, Logo &amp; Social Links Extractor</h2>
+<p>Host: <code>company-brand-logo-social-links-extractor-api.p.rapidapi.com</code>. <a href="https://rapidapi.com/NirPeled/api/company-brand-logo-social-links-extractor-api">Open on RapidAPI</a></p>
+<h3><code><b>GET</b> /v1/brand/extract</code></h3>
+<p>Brand kit for one domain.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="/v1/brand/extract query parameters"><table><caption>/v1/brand/extract query parameters</caption><thead><tr><th scope="col">Name</th><th scope="col">Required</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row"><code>domain</code></th><td>Required</td><td>string</td><td>Domain name or URL; scheme, path and www. are stripped, IDNs are converted to punycode</td></tr>
+<tr><th scope="row"><code>refresh</code></th><td>Optional</td><td>boolean</td><td>Bypass the response cache <span class="lim">(default false)</span></td></tr>
+</tbody></table></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>The data here comes from public sources: company career boards, public storefronts, SEC EDGAR, DNS, RDAP and public web pages. Samples are snapshots and will drift from the live source. Nothing on this site is investment advice, and it is not affiliated with the SEC or any company listed.</p>
+<ul><li><a href="/">Home</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul>
+</div></footer>
+</body>
+</html>
