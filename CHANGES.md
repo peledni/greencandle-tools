@@ -1,13 +1,14 @@
 # Changes
 
-## 2026-12-24: geo, privacy and schema tools
+## 2026-12-24: feed, app privacy and API audit tools
 
-`public/index.html`, "Instant Self-Serve Tools" section. Three entries added after the existing seven, in the same markup and style, for 10 greencandle.ai web apps in total:
+`public/index.html`, "Instant Self-Serve Tools" section. Three entries added after the existing ten, in the same markup and style, for 13 greencandle.ai web apps in total:
 
-- GEO & AI Search Readiness Fix Pack, https://geo.greencandle.ai (free scan, $29 fix pack)
-- Website Privacy, Cookie & Tracker Compliance Scanner, https://privacy.greencandle.ai (free scan, $29 full report)
-- Rich Results & Schema JSON-LD Fixer, https://schema.greencandle.ai (free check, $24 pack)
+- Product Feed & Merchant CSV/XML Fixer, https://feed-fix.greencandle.ai (free health check, $29 one-time pack)
+- App Store & Play Store Privacy Compliance Fixer, https://app-privacy.greencandle.ai (free readiness scan, $24 one-time pack)
+- OpenAPI & API Security Compliance Scanner, https://api-audit.greencandle.ai (free audit, $29 one-time pack)
 
-`public/sitemap.xml`: `lastmod` for the home page is now 2026-12-24.
+Not changed:
 
-Not changed: the JSON-LD. Its only ItemList covers the 10 RapidAPI APIs, not the web apps, and the page has no web app count to update.
+- `public/sitemap.xml`: `lastmod` for the home page was already 2026-12-24. The other two pages were not edited, so they keep their dates.
+- JSON-LD: the only ItemList covers the 10 RapidAPI APIs, not the web apps, and the page has no web app count to update.
