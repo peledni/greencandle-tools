@@ -1,0 +1,85 @@
+# GreenCandle AI Tools
+
+> Directory of GreenCandle AI LLC products: 13 self-serve web apps, 20 developer APIs on RapidAPI, 5 Apify Actors, 3 data feeds, 2 Chrome extensions and 7 open-source command line tools.
+
+The web apps have a free check or preview and a one-time price for the full result, with no account needed. Prices are in US dollars and were last checked on December 24, 2026. Support: support@greencandle.ai
+
+## Site pages
+
+- [GreenCandle Tools Hub](https://tools.greencandle.ai/): Product directory with a free API request builder and sample data
+- [API reference](https://tools.greencandle.ai/api-reference): Endpoints and parameters
+- [Form D sample](https://tools.greencandle.ai/form-d-sample): 15 sample rows from the SEC Form D feed, with column notes
+
+## Self-serve web apps
+
+- [KDP Rejected PDF Fixer](https://kdp.greencandle.ai): Checks a KDP paperback interior PDF for trim size, bleed, page size and margin problems for free, then fixes them automatically. Price: $19 one-time.
+- [Merchant Center Suspension Scanner](https://merchant-scanner.greencandle.ai): Scans a Shopify or other online store for the policy, trust and product data problems behind Google Merchant Center misrepresentation suspensions. The scan is free; the full report and fix pack is paid. Price: $39 one-time.
+- [Web Evidence Snapshot](https://evidence.greencandle.ai): Captures a public web page with SHA-256 hashes, an RFC 3161 trusted timestamp (DigiCert) and a PDF. The preview is free; the full verification bundle is paid. Price: $15 one-time.
+- [Court E-Filing PDF Fixer](https://efiling.greencandle.ai): Checks a PDF for common federal CM/ECF and state court e-filing rejections (page size, rotation, form fields, file size) for free, then fixes it and splits it into compliant parts. Price: $19 one-time.
+- [IngramSpark & Lulu Print PDF Preflight & Fixer](https://ingramspark.greencandle.ai): Upload a print interior or cover PDF for a free pass/fail preflight against the common IngramSpark and Lulu rejection causes, then pay for an auto-fixed, print-ready PDF. Price: $24 one-time.
+- [Email Deliverability & SPF/DMARC Fix Pack](https://deliverability.greencandle.ai): Enter a domain for a free live email authentication and deliverability audit (SPF, DMARC, DKIM, MX, BIMI, MTA-STS, TLS-RPT), then pay for the full fix pack. Price: $29 one-time.
+- [WCAG 2.2 Accessibility Lawsuit Risk Scanner](https://accessibility.greencandle.ai): Enter a public URL for a free WCAG 2.2 A/AA audit with a risk score, then pay for the full remediation pack: per-finding fixes, an accessibility statement generator and a remediation roadmap. Price: $39 one-time.
+- [GEO & AI Search Readiness Fix Pack](https://geo.greencandle.ai): Enter a site address for a free scan of how well AI search crawlers can reach and understand it (robots.txt, llms.txt, sitemap, structured data), with a 0-100 score, then pay for the corrected files. Price: $29 one-time.
+- [Website Privacy, Cookie & Tracker Compliance Scanner](https://privacy.greencandle.ai): Enter a page address for a free scan of trackers that load before consent, cookie flags, policy links and security headers, then pay for the full report with fixes and snippets to paste. Price: $29 one-time.
+- [Rich Results & Schema JSON-LD Fixer](https://schema.greencandle.ai): Enter a page address for a free check of its structured data against Google's rich result requirements, then pay for the full diagnostic and repaired JSON-LD. Price: $24 one-time.
+- [Product Feed & Merchant CSV/XML Fixer](https://feed-fix.greencandle.ai): Check a Google Merchant Center or Meta catalog feed in CSV, TSV or XML for free, then pay for the repaired feed and a full error report. Price: $29 one-time.
+- [App Store & Play Store Privacy Compliance Fixer](https://app-privacy.greencandle.ai): Check an app's privacy policy and SDKs against App Store and Google Play rules for free, then pay for a ready-to-use policy and the store form answers. Price: $24 one-time.
+- [OpenAPI & API Security Compliance Scanner](https://api-audit.greencandle.ai): Audit an OpenAPI or Swagger spec against the OWASP API Security Top 10 for free, then pay for the full report, a patched spec and middleware. Price: $29 one-time.
+
+## Developer APIs on RapidAPI
+
+All 20 APIs are published by NirPeled and have a free Basic plan. Paid plans are listed as Pro, Ultra and Mega.
+
+- [ATS Jobs & Hiring Signals](https://rapidapi.com/NirPeled/api/ats-jobs-hiring-signals): Normalized job postings and hiring velocity signals across Greenhouse, Lever, Ashby and SmartRecruiters. Pro $14.99/month, Ultra $39/month, Mega $99/month.
+- [Shopify & WooCommerce Store Intelligence](https://rapidapi.com/NirPeled/api/shopify-woocommerce-store-intelligence): Profiles Shopify and WooCommerce stores: platform, catalog and price stats, installed apps and pixels, and public contact and social signals. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [Domain, DNS & Email Security API](https://rapidapi.com/NirPeled/api/domain-dns-email-security-api): Audits DNS records, mail and DNS providers, and SPF/DMARC/DKIM/BIMI/MTA-STS/TLS-RPT with a 0-100 email security score, plus HTTPS posture and security headers. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [SEC EDGAR Filings, Insider Trades & Form D Funding API](https://rapidapi.com/NirPeled/api/sec-edgar-filings-insider-trades-form-d-funding-api): Company lookup, recent 10-K/10-Q/8-K filings, Form 4 insider transactions and Form D startup funding rounds in clean JSON. Pro $14.99/month, Ultra $39/month, Mega $99/month.
+- [SaaS Pricing & Tech Stack API](https://rapidapi.com/NirPeled/api/saas-pricing-tech-stack-api): Extracts SaaS pricing page tiers, monthly and annual prices, free-tier and enterprise flags, billing currencies and the detected tech stack. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [WHOIS, RDAP & Domain Lifecycle API](https://rapidapi.com/NirPeled/api/whois-rdap-domain-lifecycle-api): Live RDAP/WHOIS registrar data, creation and expiration dates, domain age, days until expiry, status flags, nameservers and DNSSEC, single or batch. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [Web Article, Markdown & Metadata Extractor API](https://rapidapi.com/NirPeled/api/web-article-markdown-metadata-extractor-api): Converts any public webpage into clean Markdown and plain text, with word count, reading time, OpenGraph/Twitter tags, JSON-LD and outbound links. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [SEO, Sitemap & Robots.txt Auditor API](https://rapidapi.com/NirPeled/api/seo-sitemap-robots-txt-auditor-api): A 0-100 technical SEO audit (meta tags, headings, canonical, alt text, JSON-LD, OpenGraph) plus robots.txt and XML sitemap inspection. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [HTTP Redirect Chain & Header Tracer API](https://rapidapi.com/NirPeled/api/http-redirect-chain-header-tracer-api): Hop-by-hop HTTP redirect chains with per-hop latency, HTTPS upgrade detection, CDN and caching headers, and a 0-100 security header audit. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [Company Brand, Logo & Social Links Extractor API](https://rapidapi.com/NirPeled/api/company-brand-logo-social-links-extractor-api): Company brand name, tagline, logos and favicons, theme colors, verified social profiles, contact and pricing links, and Organization JSON-LD. Pro $9.99/month, no Ultra or Mega plan.
+- [Email Verification, MX & Disposable Domain API](https://rapidapi.com/NirPeled/api/email-verification-mx-disposable-domain-api): Validates email addresses: format, normalization, live MX lookup, null MX, SPF and DMARC, and whether the domain is a throwaway inbox. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [Website Tech Stack, Analytics & Pixels Detector API](https://rapidapi.com/NirPeled/api/website-tech-stack-analytics-pixels-detector-api): Detects what a website is built with: frameworks, CMS, ecommerce platform, CDN and hosting, analytics, tag managers, ad pixels, chat, payments and more. Pro $12.99/month, Ultra $34.99/month, Mega $89.99/month.
+- [SEC EDGAR Company Fundamentals & XBRL Financials API](https://rapidapi.com/NirPeled/api/sec-edgar-company-fundamentals-xbrl-financials-api): Clean financial statements for US-listed companies from the SEC: annual and quarterly revenue, net income, EPS, assets, liabilities, cash and equity. Pro $14.99/month, Ultra $39/month, Mega $99/month.
+- [SSL/TLS Certificate & HTTP Security Headers Inspector API](https://rapidapi.com/NirPeled/api/ssl-tls-certificate-http-security-headers-inspector-api): Grades a website's HTTPS setup and security headers from A+ to F. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [GitHub Repo & Developer Signals API](https://rapidapi.com/NirPeled/api/github-repo-developer-signals-api): GitHub repository, developer or organization signals: stars, forks, issues, releases, release cadence, contributors and activity. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [AI Search Readiness & llms.txt / GEO Auditor API](https://rapidapi.com/NirPeled/api/ai-search-readiness-llms-txt-geo-auditor-api): Audits AI search readiness: llms.txt, AI crawler rules in robots.txt and Schema.org data, with a 0-100 score and fixes. Pro $12.99/month, Ultra $34.99/month, Mega $89.99/month.
+- [RSS / Atom / Podcast Feed to JSON API](https://rapidapi.com/NirPeled/api/rss-atom-podcast-feed-to-json-api): Turns any RSS, Atom or podcast feed into clean, predictable JSON. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [Structured Data (JSON-LD / OG) & HTML Table Extractor API](https://rapidapi.com/NirPeled/api/structured-data-json-ld-og-html-table-extractor-api): Extracts JSON-LD, Schema.org types, Open Graph, Twitter Card, canonical, hreflang and meta tags, and turns HTML tables into JSON. Pro $12.99/month, Ultra $34.99/month, Mega $89.99/month.
+- [IBAN, VAT ID & LEI Business Validator API](https://rapidapi.com/NirPeled/api/iban-vat-id-lei-business-validator-api): Validates IBANs, EU VAT IDs and LEIs. Pro $9.99/month, Ultra $29.99/month, Mega $79.99/month.
+- [Company Domain & Public Entity Enrichment API](https://rapidapi.com/NirPeled/api/company-domain-public-entity-enrichment-api): Turns a domain into a company profile from public sources: registration data, homepage details and public entity (LEI) matches. Pro $12.99/month, Ultra $34.99/month, Mega $89.99/month.
+
+## Apify Actors
+
+All five charge per event. Prices are for the Apify Free tier, plus $0.00005 per Actor start.
+
+- [ATS Jobs Signals](https://apify.com/peledini/ats-jobs-signals): Scrapes normalized, deduplicated job postings and company hiring signals from Greenhouse, Lever, Ashby and SmartRecruiters boards. Price: $0.003 per job extracted, $0.01 per company hiring signals summary, $0.002 per new-jobs check.
+- [Shopify Store Intel](https://apify.com/peledini/shopify-store-intel): Profiles Shopify and WooCommerce stores: platform, theme, catalog, prices, apps, pixels, payments and public contact details. Price: $0.005 per store profiled.
+- [Domain, DNS & Email Intel](https://apify.com/peledini/domain-dns-email-intel): Audits DNS, SPF, DMARC, DKIM and TLS certificates, with a score and fix list. Price: $0.002 per domain profiled.
+- [SEC EDGAR Filings & Funding](https://apify.com/peledini/sec-edgar-filings-funding): Company filings, Form 4 insider trades and Form D raises from EDGAR. Price: $0.002 per filing extracted.
+- [SaaS Pricing & Stack Extractor](https://apify.com/peledini/saas-pricing-stack-extractor): Pricing plans, billing model and detected tech stack for a SaaS domain or pricing URL. Price: $0.005 per pricing page extracted.
+
+## Data feeds on Gumroad
+
+- [Hiring Signals Feed](https://candlelight325.gumroad.com/l/bqevi): Daily snapshots of open jobs and hiring activity from public company job boards (Greenhouse, Lever, Ashby, SmartRecruiters), as CSV and JSONL. Monthly plans: Starter $29, Pro $59, Team $99.
+- [Store Intel Feed](https://candlelight325.gumroad.com/l/erzwud): Weekly profiles of Shopify and WooCommerce stores: platform, theme, catalog size, prices and detected apps. Monthly plans: Starter $39, Pro $79, Agency $99.
+- [Weekly SEC Form D Newly Funded Startups](https://candlelight325.gumroad.com/l/tiosta): Private raises reported to the SEC, weekly: issuer, industry, amounts offered and sold, investor count and a link to each filing. Monthly plans: Starter $49, Pro $99.
+
+## Chrome extensions
+
+- [Storefront Inspector: Shopify & WooCommerce App Detector](https://chromewebstore.google.com/detail/storefront-inspector-shop/focoabnhcpffmcnkmjjbibfkfjkhiibj): Shows the platform, theme, apps, pixels and catalog pricing of any Shopify or WooCommerce store you visit.
+- [SaaS Tech Stack & Pricing Spy](https://chromewebstore.google.com/detail/saas-tech-stack-pricing-s/mpbjofbphdfaemckbhipbkhojlhgagon): Shows a SaaS site's tech stack in one click. Pro extracts pricing tiers.
+
+## Open-source CLI tools
+
+Node.js command line tools under the MIT license, free to use.
+
+- [print-pdf-preflight](https://github.com/peledni/print-pdf-preflight): Preflights paperback interior PDFs for KDP, IngramSpark and Lulu: trim, bleed, fonts and page count.
+- [efiling-pdf-check](https://github.com/peledni/efiling-pdf-check): Checks court e-filing PDFs for size, encryption, form fields, fonts and PDF/A.
+- [ai-search-audit](https://github.com/peledni/ai-search-audit): Checks robots.txt rules for AI crawlers, llms.txt and sitemaps.
+- [spf-dmarc-check](https://github.com/peledni/spf-dmarc-check): Checks a domain's SPF, DMARC and DKIM records.
+- [jsonld-rich-results-check](https://github.com/peledni/jsonld-rich-results-check): Checks a page's JSON-LD against Google's rich result requirements.
+- [merchant-feed-check](https://github.com/peledni/merchant-feed-check): Checks Google Merchant Center and Meta Catalog feeds in CSV, TSV or XML for required fields, GTIN check digits, prices, duplicates and URLs.
+- [wcag-static-check](https://github.com/peledni/wcag-static-check): Checks HTML files and static sites for common WCAG 2.2 AA problems: alt text, labels, headings, zoom limits and inline contrast.
