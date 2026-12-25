@@ -1,6 +1,6 @@
 # GreenCandle AI Tools
 
-> Directory of GreenCandle AI LLC products: 13 self-serve web apps, 20 developer APIs on RapidAPI, 5 Apify Actors, 3 data feeds, 2 Chrome extensions and 7 open-source command line tools.
+> Directory of GreenCandle AI LLC products: 14 self-serve web apps, 20 developer APIs on RapidAPI, 5 Apify Actors, 3 data feeds, 2 Chrome extensions and 7 open-source command line tools.
 
 The web apps have a free check or preview and a one-time price for the full result, with no account needed. Prices are in US dollars and were last checked on December 24, 2026. Support: support@greencandle.ai
 
@@ -25,6 +25,7 @@ The web apps have a free check or preview and a one-time price for the full resu
 - [Product Feed & Merchant CSV/XML Fixer](https://feed-fix.greencandle.ai): Check a Google Merchant Center or Meta catalog feed in CSV, TSV or XML for free, then pay for the repaired feed and a full error report. Price: $29 one-time.
 - [App Store & Play Store Privacy Compliance Fixer](https://app-privacy.greencandle.ai): Check an app's privacy policy and SDKs against App Store and Google Play rules for free, then pay for a ready-to-use policy and the store form answers. Price: $24 one-time.
 - [OpenAPI & API Security Compliance Scanner](https://api-audit.greencandle.ai): Audit an OpenAPI or Swagger spec against the OWASP API Security Top 10 for free, then pay for the full report, a patched spec and middleware. Price: $29 one-time.
+- [Shopify CSV Import Fixer](https://shopify-csv.greencandle.ai): Checks Shopify product import CSVs for missing headers, illegal quoting, duplicate option values, broken encoding, scientific-notation barcodes, and invalid enums/prices for free, then repairs what can be safely fixed. Price: $19 one-time. Details: [llms.txt](https://shopify-csv.greencandle.ai/llms.txt)
 
 ## Developer APIs on RapidAPI
 

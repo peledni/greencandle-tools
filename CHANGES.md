@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-24: Shopify CSV Import Fixer and AI crawler rules
+
+- `public/index.html` and `public/llms.txt`: added Shopify CSV Import Fixer, https://shopify-csv.greencandle.ai (free check, $19 one-time), for 14 self-serve web apps in total.
+- `public/robots.txt`: added explicit `Allow: /` rules for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended and Applebot-Extended. The `*` rule and sitemap line are unchanged.
+
 ## 2026-12-24: feed, app privacy and API audit tools
 
 `public/index.html`, "Instant Self-Serve Tools" section. Three entries added after the existing ten, in the same markup and style, for 13 greencandle.ai web apps in total:
