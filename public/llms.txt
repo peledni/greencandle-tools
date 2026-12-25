@@ -10,6 +10,14 @@ The web apps have a free check or preview and a one-time price for the full resu
 - [API reference](https://tools.greencandle.ai/api-reference): Endpoints and parameters
 - [Form D sample](https://tools.greencandle.ai/form-d-sample): 15 sample rows from the SEC Form D feed, with column notes
 
+## Shopify customs data guides
+
+- [All guides](https://tools.greencandle.ai/guides): Index of the guides below
+- [Set HS code and country of origin on all variants](https://tools.greencandle.ai/guides/shopify-hs-code-country-of-origin-all-variants): Fill in one product or a whole catalog without opening each variant, and add EU product identifiers in bulk.
+- [Bulk edit country-specific HS codes](https://tools.greencandle.ai/guides/bulk-edit-country-specific-hs-codes-shopify-variants): How Shopify stores the general code and the codes for individual countries, and how to add them across many variants at once.
+- [Fix HS code and country of origin CSV import errors](https://tools.greencandle.ai/guides/shopify-csv-hs-code-country-of-origin-import-errors): Which Shopify CSV takes customs data, why codes lose digits in Excel, and how to check a file before you import it.
+- [Customs Ready](https://customs-ready.nir-greencandle.workers.dev/support): Shopify app for bulk HS code and country of origin editing across variants. Opens inside the Shopify admin. HS codes are suggestions, and the merchant approves every change.
+
 ## Self-serve web apps
 
 - [KDP Rejected PDF Fixer](https://kdp.greencandle.ai): Checks a KDP paperback interior PDF for trim size, bleed, page size and margin problems for free, then fixes them automatically. Price: $19 one-time.

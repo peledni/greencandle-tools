@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-25: Shopify customs data guides
+
+- `public/guides.html` and `public/guides/`: an index and three guides on HS codes, country of origin and customs CSV imports for Shopify merchants. Plain HTML with JSON-LD and no other scripts, so the CSP in `public/_headers` is unchanged.
+- `public/index.html`: a "Shopify customs data guides" block under the self-serve tools. "Guides" added to the menus and footers.
+- `public/llms.txt`, `public/sitemap.xml` and `public/styles.css`: entries and styles for the new pages.
+- The guides link to the Customs Ready support page. Change that to the app's listing once it is public.
+
 ## 2026-12-24: Shopify CSV Import Fixer and AI crawler rules
 
 - `public/index.html` and `public/llms.txt`: added Shopify CSV Import Fixer, https://shopify-csv.greencandle.ai (free check, $19 one-time), for 14 self-serve web apps in total.

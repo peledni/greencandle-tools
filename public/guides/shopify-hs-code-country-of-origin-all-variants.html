@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify HS Code and Country of Origin for All Variants</title>
+<meta name="description" content="Set a Shopify HS code and country of origin once and apply them to all variants. Also: how to add EU product identifiers (GTIN, EAN, UPC, NS-PID) in bulk.">
+<link rel="canonical" href="https://tools.greencandle.ai/guides/shopify-hs-code-country-of-origin-all-variants">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Greencandle Tools">
+<meta property="og:title" content="Shopify HS Code and Country of Origin for All Variants">
+<meta property="og:description" content="Set a Shopify HS code and country of origin once and apply them to all variants. Also: how to add EU product identifiers (GTIN, EAN, UPC, NS-PID) in bulk.">
+<meta property="og:url" content="https://tools.greencandle.ai/guides/shopify-hs-code-country-of-origin-all-variants">
+<meta property="og:image" content="https://tools.greencandle.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Greencandle Tools: public data, ready to query">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcefdc">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to set HS code and country of origin on all Shopify variants at once",
+      "description": "Set a Shopify HS code and country of origin once and apply them to all variants. Also: how to add EU product identifiers (GTIN, EAN, UPC, NS-PID) in bulk.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "image": "https://tools.greencandle.ai/og.png",
+      "mainEntityOfPage": "https://tools.greencandle.ai/guides/shopify-hs-code-country-of-origin-all-variants",
+      "author": {
+        "@type": "Organization",
+        "name": "GreenCandle AI LLC",
+        "url": "https://tools.greencandle.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "GreenCandle AI LLC",
+        "url": "https://tools.greencandle.ai/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I set an HS code at product level in Shopify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not as a value that variants inherit. The code is saved on each variant. The bulk editor and the customs CSV let you fill in all the variants together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do new variants copy the HS code from existing ones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Don't count on it. After adding a size or color, open the new variant and check its Shipping section, or export the customs CSV and look for empty cells."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the HS code is missing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopify uses the product description and category to work out duties instead, which can be less accurate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an HS code the same as an EU product identifier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An HS code says what type of goods the item is, so many products share one. An EU product identifier points to one specific product."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tools.greencandle.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://tools.greencandle.ai/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Set HS code and country of origin on all variants",
+          "item": "https://tools.greencandle.ai/guides/shopify-hs-code-country-of-origin-all-variants"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Greencandle Tools</a>
+<nav aria-label="Main"><ul><li><a href="/#tools">Free tools</a></li><li><a href="/#self-serve">Self-serve tools</a></li><li><a href="/#feeds">Data feeds</a></li><li><a href="/#apis">APIs</a></li><li><a href="/#actors">Actors</a></li><li><a href="/#extension">Extension</a></li><li><a href="/guides">Guides</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap doc guide">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides">Guides</a></li><li aria-current="page">Set HS code and country of origin on all variants</li></ol></nav>
+<h1>How to set HS code and country of origin on all Shopify variants at once</h1>
+<p class="note">Updated <time datetime="2026-12-25">December 25, 2026</time>. Checked against Shopify's help documentation on that date.</p>
+<p class="lead">Shopify has no product-level HS code that variants inherit. To set one value everywhere, use the bulk editor for a few products or the customs information CSV for a whole catalog. Both write the value to each variant for you.</p>
+<p>Merchants have asked for this to change. One <a href="https://community.shopify.com/t/feature-request-product-level-default-for-hs-code-and-country-of-origin-with-per-variant-override/639763">feature request on the Shopify Community</a> puts the problem plainly: "HS code and Country of Origin must be set individually on every variant."</p>
+
+<h2>Option 1: the bulk editor</h2>
+<p>This is the quickest route for one product or a few dozen.</p>
+<ol>
+<li>In Products, tick the products and click Bulk edit.</li>
+<li>Open Columns and, under Shipping, add "Harmonized system code" and "Country of origin".</li>
+<li>Enter the values on the variant rows, then save.</li>
+</ol>
+<p>Check the last variant of each product before you leave the page. A size that was skipped is easy to miss later.</p>
+
+<h2>Option 2: the customs information CSV</h2>
+<p>For a larger catalog, go to Settings, then Taxes and duties. The menu in the Customs information section has "Export with CSV" and "Import with CSV". The file has one row per variant, with a <code>COO</code> column for country of origin and an <code>HS Code</code> column.</p>
+<p>Fill in every row, not only the first row of each product. If your codes disappear or change in the spreadsheet, see our guide to <a href="/guides/shopify-csv-hs-code-country-of-origin-import-errors">HS code and country of origin import errors</a>. To add codes for single countries, such as a US tariff code, see <a href="/guides/bulk-edit-country-specific-hs-codes-shopify-variants">bulk editing country-specific HS codes</a>.</p>
+
+<h2>Option 3: a default country of origin</h2>
+<p>If nearly everything you sell is made in one country, set a default country of origin in the same Customs information section. Shopify uses it only for products that have no country of origin of their own. We found no equivalent default for HS codes in Shopify's documentation.</p>
+<p>Country of origin means where the item was made, which may not be where you ship it from.</p>
+
+<h2>When variants should not share a code</h2>
+<p>Size and color rarely change an HS code. These differences can matter:</p>
+<ul>
+<li><strong>Material.</strong> A cotton shirt and a polyester shirt are usually classified differently.</li>
+<li><strong>What is in the pack.</strong> A single item and a gift set may not share a code.</li>
+<li><strong>Where it is made.</strong> If you moved production of one size to a factory in another country, its country of origin changes even though the HS code doesn't.</li>
+</ul>
+
+<h2>EU product identifiers</h2>
+<p>Shopify also asks for product identifiers on some EU shipments. According to <a href="https://help.shopify.com/en/manual/international/shipping/eu-product-identifiers">Shopify's EU product identifier documentation</a>, this applies from November 1, 2026 to parcels worth €150 or less that are sent from outside the EU to customers in the EU. Some goods are exempt, and that page lists them. There are three identifiers:</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Identifier</th><th scope="col">What it is</th><th scope="col">Where it comes from in Shopify</th></tr></thead>
+<tbody>
+<tr><th scope="row">M-PID</th><td>The seller's own ID for the item</td><td>The variant ID, sent automatically</td></tr>
+<tr><th scope="row">S-PID</th><td>A standardized identifier: GTIN, EAN, UPC or ISBN</td><td>The variant's barcode</td></tr>
+<tr><th scope="row">NS-PID</th><td>The manufacturer's own product code</td><td>A barcode with the type NS-PID (optional)</td></tr>
+</tbody></table></div>
+<p>If you don't add an NS-PID, Shopify falls back to other data it holds for the variant, such as a barcode, the SKU or the variant ID.</p>
+
+<h3>Add GTIN, EAN, UPC or ISBN codes in bulk</h3>
+<p>Barcodes can be added in the bulk editor or by CSV. In the <a href="https://help.shopify.com/en/manual/products/import-export/using-csv">product CSV</a>, the <code>Barcodes</code> column takes up to 20 values per variant, separated by semicolons, with the type in front:</p>
+<div class="code"><p class="lang">Barcodes column</p><pre tabindex="0"><code>gtin:00012345678905; upc:012345678905</code></pre></div>
+<p>Use the numbers printed on the packaging or supplied by the manufacturer. Don't make up a GTIN or borrow one from a similar product. Unlike an HS code, a barcode is normally different for each size and color.</p>
+
+<h3>Products with no standardized identifier</h3>
+<p>Handmade and own-label goods often have no GTIN, EAN, UPC or ISBN. For those, open the variant, go to Shipping, then More details, and turn on "No EU standardized identifier". This is a customs declaration, so use it only when the item really has none. While it is on, Shopify doesn't send a standardized identifier for the variant. Shopify's documentation doesn't describe a way to set it by CSV.</p>
+
+<h3>Can you create your own NS-PID codes?</h3>
+<p>This was asked in <a href="https://community.shopify.com/t/how-to-set-up-ns-pid-codes-and-eu-product-identifiers-in-bulk-for-shopify-products/704809">another community thread</a>. An NS-PID is meant to be the manufacturer's code. If you make the product, your own product code fits that description. If you resell it, ask the supplier for theirs. The code goes in as a <a href="https://help.shopify.com/en/manual/products/details/barcodes">barcode</a> with the type NS-PID. It is optional, so sort out the standardized identifiers first.</p>
+
+<h2>How Customs Ready handles it</h2>
+<div class="callout">
+<p>Customs Ready is our Shopify app for bulk HS code and country of origin editing. It opens inside the Shopify admin.</p>
+<ul>
+<li>It scans the catalog and lists the variants with missing or invalid data.</li>
+<li>You select the variants, enter one HS code for all of them or review a suggestion for each, and see the old and new values before anything is saved.</li>
+<li>Country of origin works the same way, as a separate batch. Bulk origin changes need a paid plan.</li>
+<li>On the Growth plan and up, it checks GTIN, EAN, UPC and ISBN check digits and lets you add the codes you have. It doesn't generate barcodes or add NS-PID codes.</li>
+<li>It can record which variants have no EU identifier, but you still need to turn the setting on in Shopify.</li>
+</ul>
+<p>Each batch is kept in the history and can be undone. HS codes are suggestions, and you are responsible for the classification.</p>
+<p><a href="https://customs-ready.nir-greencandle.workers.dev/support">Customs Ready help and support</a></p>
+</div>
+
+<h2>Common questions</h2>
+<h3>Can I set an HS code at product level in Shopify?</h3>
+<p>Not as a value that variants inherit. The code is saved on each variant. The bulk editor and the customs CSV let you fill in all the variants together.</p>
+<h3>Do new variants copy the HS code from existing ones?</h3>
+<p>Don't count on it. After adding a size or color, open the new variant and check its Shipping section, or export the customs CSV and look for empty cells.</p>
+<h3>What happens if the HS code is missing?</h3>
+<p>Shopify uses the product description and category to work out duties instead, which can be less accurate.</p>
+<h3>Is an HS code the same as an EU product identifier?</h3>
+<p>No. An HS code says what type of goods the item is, so many products share one. An EU product identifier points to one specific product.</p>
+
+<h2>More customs data guides</h2>
+<ul class="actors pairs">
+<li><a href="/guides/bulk-edit-country-specific-hs-codes-shopify-variants">Bulk edit country-specific HS codes</a><p>How Shopify stores the general code and the codes for individual countries, and how to add them across many variants at once.</p></li>
+<li><a href="/guides/shopify-csv-hs-code-country-of-origin-import-errors">Fix HS code and country of origin CSV import errors</a><p>Which Shopify CSV takes customs data, why codes lose digits in Excel, and how to check a file before you import it.</p></li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap">
+<p>These guides are general information for merchants, not customs or legal advice. HS codes are the merchant's responsibility, so confirm yours with the official tariff or a customs broker. This site is not affiliated with Shopify.</p>
+<ul><li><a href="/">Home</a></li><li><a href="/guides">Guides</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul>
+</div></footer>
+</body>
+</html>

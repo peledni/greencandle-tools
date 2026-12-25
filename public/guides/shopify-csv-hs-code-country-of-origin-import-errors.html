@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify CSV HS Code and Country of Origin Import Errors</title>
+<meta name="description" content="Fix HS code and country of origin problems in a Shopify CSV import: the right file and columns, lost leading zeros, wrong digit length, dots and country codes.">
+<link rel="canonical" href="https://tools.greencandle.ai/guides/shopify-csv-hs-code-country-of-origin-import-errors">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Greencandle Tools">
+<meta property="og:title" content="Shopify CSV HS Code and Country of Origin Import Errors">
+<meta property="og:description" content="Fix HS code and country of origin problems in a Shopify CSV import: the right file and columns, lost leading zeros, wrong digit length, dots and country codes.">
+<meta property="og:url" content="https://tools.greencandle.ai/guides/shopify-csv-hs-code-country-of-origin-import-errors">
+<meta property="og:image" content="https://tools.greencandle.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Greencandle Tools: public data, ready to query">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcefdc">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Shopify CSV import: fixing HS code and country of origin errors",
+      "description": "Fix HS code and country of origin problems in a Shopify CSV import: the right file and columns, lost leading zeros, wrong digit length, dots and country codes.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "image": "https://tools.greencandle.ai/og.png",
+      "mainEntityOfPage": "https://tools.greencandle.ai/guides/shopify-csv-hs-code-country-of-origin-import-errors",
+      "author": {
+        "@type": "Organization",
+        "name": "GreenCandle AI LLC",
+        "url": "https://tools.greencandle.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "GreenCandle AI LLC",
+        "url": "https://tools.greencandle.ai/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I add HS codes with the Shopify product CSV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Shopify's product CSV documentation lists no HS code or country of origin column. Use the customs information CSV under Settings, Taxes and duties."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the country of origin column called?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "COO, with a two-letter country code such as PT or CN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a blank cell delete the existing HS code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopify's customs CSV documentation doesn't say, so don't rely on either result. Keep the current values in the file, or leave out the rows you aren't changing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my HS code lose its first digit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A spreadsheet read it as a number and dropped the leading zero. Set the column to Text before you load the file, then enter the code again."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tools.greencandle.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://tools.greencandle.ai/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fix HS code and country of origin CSV import errors",
+          "item": "https://tools.greencandle.ai/guides/shopify-csv-hs-code-country-of-origin-import-errors"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Greencandle Tools</a>
+<nav aria-label="Main"><ul><li><a href="/#tools">Free tools</a></li><li><a href="/#self-serve">Self-serve tools</a></li><li><a href="/#feeds">Data feeds</a></li><li><a href="/#apis">APIs</a></li><li><a href="/#actors">Actors</a></li><li><a href="/#extension">Extension</a></li><li><a href="/guides">Guides</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap doc guide">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides">Guides</a></li><li aria-current="page">Fix HS code and country of origin CSV import errors</li></ol></nav>
+<h1>Shopify CSV import: fixing HS code and country of origin errors</h1>
+<p class="note">Updated <time datetime="2026-12-25">December 25, 2026</time>. Checked against Shopify's help documentation on that date.</p>
+<p class="lead">If your HS codes didn't import, first check which CSV you used. Shopify's product CSV has no documented column for HS code or country of origin. That data goes in the customs information CSV, or in the inventory CSV.</p>
+
+<h2>Use the right CSV file</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">File</th><th scope="col">HS code</th><th scope="col">Country of origin</th><th scope="col">Codes by country</th></tr></thead>
+<tbody>
+<tr><th scope="row">Product CSV</th><td>No</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">Customs information CSV</th><td><code>HS Code</code></td><td><code>COO</code></td><td><code>HS Code / US</code> and so on</td></tr>
+<tr><th scope="row">Inventory CSV</th><td><code>HS Code</code></td><td><code>COO</code></td><td>No</td></tr>
+</tbody></table></div>
+<p>The customs file is the best choice, because it has no stock counts in it to change by accident. You'll find it under Settings, then Taxes and duties, in the menu of the Customs information section. Choose "Export with CSV" to get a file with your variants already in it. The <a href="https://help.shopify.com/en/manual/international/shipping/hs-codes">Shopify documentation</a> describes the columns.</p>
+<p>The <a href="https://help.shopify.com/en/manual/products/import-export/using-csv">product CSV</a> is still where SKUs, barcodes and weights go.</p>
+
+<h2>Common problems and how to fix them</h2>
+
+<h3>The column header is wrong</h3>
+<p>Shopify expects <code>COO</code>, not "Country of origin". The full name produces the message "Column Header 'Country of origin' is misspelled or does not exist". If the <code>Handle</code> column is missing you'll see "Invalid CSV Header: Missing headers Handle". Start from an export and leave the header row alone.</p>
+
+<h3>Only the first variant row is filled in</h3>
+<p>In a product CSV, the title and description go on the first row of a product and the other rows leave them empty. It's easy to carry that habit over. In the customs CSV each row is a separate variant, so a code on the first row applies to that variant only.</p>
+<div class="code"><p class="lang">Only size S gets a code</p><pre tabindex="0"><code>Handle,Option1 Value,COO,HS Code
+cotton-tee,S,PT,610910
+cotton-tee,M,,
+cotton-tee,L,,</code></pre></div>
+<div class="code"><p class="lang">All three sizes get it</p><pre tabindex="0"><code>Handle,Option1 Value,COO,HS Code
+cotton-tee,S,PT,610910
+cotton-tee,M,PT,610910
+cotton-tee,L,PT,610910</code></pre></div>
+<p class="note">Shortened to fit. A real file also needs the Option2 Value and Option3 Value columns, even when they are blank.</p>
+
+<h3>Excel removed the leading zero</h3>
+<p>Codes in chapters 01 to 09, which cover foods such as meat, fish, dairy, fruit, coffee and spices, begin with a zero. Excel reads <code>090121</code> as a number and keeps <code>90121</code>. That is five digits, and no longer a valid code.</p>
+<p>To avoid it, import the file into Excel through Data, From Text/CSV and set the code columns to Text before loading. In Google Sheets, turn off "Convert text to numbers, dates, and formulas" when you import. If the zeros are already gone, format the column as Text and type them back. Changing the format alone doesn't restore them.</p>
+
+<h3>The code has the wrong number of digits</h3>
+<p>The general HS code needs at least the six international digits. Shopify's <a href="https://shopify.dev/docs/api/admin-graphql/latest/input-objects/InventoryItemInput">developer documentation</a> gives a range of 6 to 13. A four-digit value such as <code>6109</code> is only a heading, so look up the full code. A US code has 10 digits and belongs in <code>HS Code / US</code>.</p>
+<p>An odd number of digits, such as five, seven or nine, often means that a zero was lost at the start or the end.</p>
+
+<h3>Dots and spaces changed the value</h3>
+<p>Shopify's examples include codes with dots, so a dot isn't wrong in itself. The spreadsheet is the risk: <code>6109.10</code> typed as a number becomes <code>6109.1</code>. Spaces copied from a PDF or a broker's email are harder to spot. Digits only, with no dots, spaces or dashes, avoids both.</p>
+
+<h3>The country isn't a valid code</h3>
+<p>Use the two-letter ISO code. Common slips:</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Country</th><th scope="col">Use</th><th scope="col">Not</th></tr></thead>
+<tbody>
+<tr><td>United Kingdom</td><td><code>GB</code></td><td>UK, England</td></tr>
+<tr><td>United States</td><td><code>US</code></td><td>USA</td></tr>
+<tr><td>China</td><td><code>CN</code></td><td>CH, which is Switzerland</td></tr>
+<tr><td>Germany</td><td><code>DE</code></td><td>GE, which is Georgia</td></tr>
+<tr><td>Any EU country</td><td>That country's code</td><td>EU</td></tr>
+</tbody></table></div>
+
+<h3>The rows don't match a variant</h3>
+<p>Rows are identified by the product handle and option values. If you renamed "Small" to "S" after exporting, the row points at something that no longer exists. Export again and copy your codes over. For a product with no options, keep "Title" and "Default Title" as they are.</p>
+
+<h2>Check the file before you import</h2>
+<ol>
+<li>Keep the original export as a backup.</li>
+<li>Open your edited file in a plain text editor, not Excel, and look at the real values.</li>
+<li>Look for codes with fewer than six digits, and for blanks in <code>COO</code> or <code>HS Code</code>.</li>
+<li>Scan down the codes for a run that counts up, such as 610910, 610911, 610912. That comes from dragging the fill handle.</li>
+<li>Import two or three products first, and open a variant in Shopify to confirm.</li>
+<li>Import the rest, then export again and compare.</li>
+</ol>
+<p>If the file giving you trouble is a <em>product</em> import, with broken quotes, duplicate options or barcodes turned into <code>1.23E+12</code>, our <a href="https://shopify-csv.greencandle.ai">Shopify CSV Import Fixer</a> checks it for free. It covers the product CSV and doesn't check HS codes.</p>
+
+<h2>Skip the spreadsheet with Customs Ready</h2>
+<div class="callout">
+<p>Customs Ready is our Shopify app, and it opens inside the Shopify admin. It scans the variants in your store and flags HS codes that are missing, the wrong length or not in the 2022 HS list, along with missing country of origin and weight.</p>
+<p>You choose the variants, preview the old and new values, and approve the change. Batches can be undone. It doesn't import CSV files, but it can export the issues it finds and the fixes you made. Suggested HS codes are only suggestions, and you are responsible for the classification.</p>
+<p><a href="https://customs-ready.nir-greencandle.workers.dev/support">Customs Ready help and support</a></p>
+</div>
+<p>Related: <a href="/guides/shopify-hs-code-country-of-origin-all-variants">setting HS code and country of origin on all variants</a> without a CSV, and <a href="/guides/bulk-edit-country-specific-hs-codes-shopify-variants">adding country-specific HS codes in bulk</a>.</p>
+
+<h2>Common questions</h2>
+<h3>Can I add HS codes with the Shopify product CSV?</h3>
+<p>No. Shopify's product CSV documentation lists no HS code or country of origin column. Use the customs information CSV under Settings, Taxes and duties.</p>
+<h3>What is the country of origin column called?</h3>
+<p>COO, with a two-letter country code such as PT or CN.</p>
+<h3>Will a blank cell delete the existing HS code?</h3>
+<p>Shopify's customs CSV documentation doesn't say, so don't rely on either result. Keep the current values in the file, or leave out the rows you aren't changing.</p>
+<h3>Why did my HS code lose its first digit?</h3>
+<p>A spreadsheet read it as a number and dropped the leading zero. Set the column to Text before you load the file, then enter the code again.</p>
+
+<h2>More customs data guides</h2>
+<ul class="actors pairs">
+<li><a href="/guides/bulk-edit-country-specific-hs-codes-shopify-variants">Bulk edit country-specific HS codes</a><p>How Shopify stores the general code and the codes for individual countries, and how to add them across many variants at once.</p></li>
+<li><a href="/guides/shopify-hs-code-country-of-origin-all-variants">Set HS code and country of origin on all variants</a><p>Fill in one product or a whole catalog without opening each variant, and add EU product identifiers in bulk.</p></li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap">
+<p>These guides are general information for merchants, not customs or legal advice. HS codes are the merchant's responsibility, so confirm yours with the official tariff or a customs broker. This site is not affiliated with Shopify.</p>
+<ul><li><a href="/">Home</a></li><li><a href="/guides">Guides</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul>
+</div></footer>
+</body>
+</html>

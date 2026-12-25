@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tools.greencandle.ai/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://tools.greencandle.ai/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://tools.greencandle.ai/api-reference</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tools.greencandle.ai/form-d-sample</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tools.greencandle.ai/guides</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://tools.greencandle.ai/guides/shopify-hs-code-country-of-origin-all-variants</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://tools.greencandle.ai/guides/bulk-edit-country-specific-hs-codes-shopify-variants</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://tools.greencandle.ai/guides/shopify-csv-hs-code-country-of-origin-import-errors</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

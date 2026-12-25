@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk Edit Country-Specific HS Codes on Shopify Variants</title>
+<meta name="description" content="How to bulk edit country-specific HS codes across Shopify products and variants: the product page, the bulk editor and the customs CSV, and when to use each.">
+<link rel="canonical" href="https://tools.greencandle.ai/guides/bulk-edit-country-specific-hs-codes-shopify-variants">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Greencandle Tools">
+<meta property="og:title" content="Bulk Edit Country-Specific HS Codes on Shopify Variants">
+<meta property="og:description" content="How to bulk edit country-specific HS codes across Shopify products and variants: the product page, the bulk editor and the customs CSV, and when to use each.">
+<meta property="og:url" content="https://tools.greencandle.ai/guides/bulk-edit-country-specific-hs-codes-shopify-variants">
+<meta property="og:image" content="https://tools.greencandle.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Greencandle Tools: public data, ready to query">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcefdc">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to bulk edit country-specific HS codes across Shopify products and variants",
+      "description": "How to bulk edit country-specific HS codes across Shopify products and variants: the product page, the bulk editor and the customs CSV, and when to use each.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "image": "https://tools.greencandle.ai/og.png",
+      "mainEntityOfPage": "https://tools.greencandle.ai/guides/bulk-edit-country-specific-hs-codes-shopify-variants",
+      "author": {
+        "@type": "Organization",
+        "name": "GreenCandle AI LLC",
+        "url": "https://tools.greencandle.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "GreenCandle AI LLC",
+        "url": "https://tools.greencandle.ai/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can the Shopify bulk editor add country-specific HS codes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It has one Harmonized system code column, for the general code. Use the customs information CSV or the variant's own page for codes by country."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a country-specific code for every country I ship to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Shopify falls back to the general code when there isn't one for the destination. A national code makes the duty calculation more precise where you have it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I type the dots in an HS code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopify's own examples include dots, as in 3210.00. In a spreadsheet, digits only is safer, because a code such as 6109.10 can be read as a number and lose its last zero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the US code the same as the HS code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The first six digits are. A US HTSUS code adds four more, for 10 digits in total."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tools.greencandle.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://tools.greencandle.ai/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bulk edit country-specific HS codes",
+          "item": "https://tools.greencandle.ai/guides/bulk-edit-country-specific-hs-codes-shopify-variants"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Greencandle Tools</a>
+<nav aria-label="Main"><ul><li><a href="/#tools">Free tools</a></li><li><a href="/#self-serve">Self-serve tools</a></li><li><a href="/#feeds">Data feeds</a></li><li><a href="/#apis">APIs</a></li><li><a href="/#actors">Actors</a></li><li><a href="/#extension">Extension</a></li><li><a href="/guides">Guides</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap doc guide">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides">Guides</a></li><li aria-current="page">Bulk edit country-specific HS codes</li></ol></nav>
+<h1>How to bulk edit country-specific HS codes across Shopify products and variants</h1>
+<p class="note">Updated <time datetime="2026-12-25">December 25, 2026</time>. Checked against Shopify's help documentation on that date.</p>
+<p class="lead">Use the customs information CSV. Shopify's bulk editor can fill in the general HS code for many variants, but it has no column for country-specific codes. The CSV has one column per country, and it covers every variant in the file.</p>
+<p>The question comes up often enough that there is a <a href="https://community.shopify.com/t/bulk-editor-for-hs-codes/720435">Shopify Community thread</a> asking how to "bulk enter the country-specific HS codes across selected products and variants". Here is how the data is stored, and what each method can do.</p>
+
+<h2>How Shopify stores HS codes</h2>
+<p>HS codes belong to the variant, not the product. A T-shirt in three sizes has three places to put the code, even though the code is almost always the same for all three.</p>
+<p>Each variant can hold two kinds of code:</p>
+<ul>
+<li><strong>The general Harmonized System code.</strong> The first six digits are shared by the countries that use the system. <code>6109.10</code>, for example, covers cotton T-shirts.</li>
+<li><strong>Country-specific codes.</strong> Many countries add digits after the first six for their own tariff. In the United States the full code has 10 digits and is called an HTSUS code. <code>6109.10.0012</code> is what one looks like.</li>
+</ul>
+<p>When Shopify calculates duties, it uses the country-specific code if the variant has one for the destination. If not, it falls back to the general code. When that general code is longer than six digits, Shopify uses only the first six for countries that have no code of their own. If there is no code at all, Shopify works from the product description and category, which can be less accurate. The details are in <a href="https://help.shopify.com/en/manual/international/shipping/hs-codes">Shopify's HS code documentation</a>.</p>
+
+<h2>Three ways to add the codes in Shopify</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Method</th><th scope="col">General HS code</th><th scope="col">Country-specific codes</th><th scope="col">Good for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Product or variant page</th><td>Yes</td><td>Yes</td><td>A handful of variants</td></tr>
+<tr><th scope="row">Bulk editor</th><td>Yes</td><td>No</td><td>One general code across many variants</td></tr>
+<tr><th scope="row">Customs information CSV</th><td>Yes</td><td>Yes, one column per country</td><td>Large catalogs and several countries</td></tr>
+</tbody></table></div>
+
+<h3>On the product page</h3>
+<p>Open the product, or the variant if the product has options, and go to the Shipping section. With "Physical product" on, you can enter the country of origin and the Harmonized System code. The menu there has "Add HS codes by country/region". You have to repeat this for each variant.</p>
+
+<h3>In the bulk editor</h3>
+<ol>
+<li>In Products, tick the products you want and click Bulk edit.</li>
+<li>Open Columns. Under Shipping, add "Harmonized system code" and "Country of origin".</li>
+<li>Fill in the cells and save.</li>
+</ol>
+<p>This is a quick way to get the first six digits in place. It can't add the longer national codes.</p>
+
+<h3>With the customs information CSV</h3>
+<ol>
+<li>Go to Settings, then Taxes and duties, and find the Customs information section.</li>
+<li>Open its menu and choose "Export with CSV". Shopify emails you the file.</li>
+<li>Keep an untouched copy as a backup.</li>
+<li>Find or add a column for each country you need, written as <code>HS Code / US</code>, <code>HS Code / CA</code> and so on. The export already has columns for the countries in your markets, and you can add others.</li>
+<li>Fill in the codes, then choose "Import with CSV" from the same menu.</li>
+</ol>
+<p>A few rows look like this:</p>
+<div class="code"><p class="lang">Customs CSV</p><pre tabindex="0"><code>Handle,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Option3 Name,Option3 Value,COO,HS Code,HS Code / US
+cotton-tee,Size,S,,,,,PT,610910,6109100012
+cotton-tee,Size,M,,,,,PT,610910,6109100012
+cotton-tee,Size,L,,,,,PT,610910,6109100012</code></pre></div>
+<p>Every variant has its own row, and every row needs its own codes. Copy the value down the column and check that the spreadsheet repeated it instead of counting up. The country column headers are case-sensitive, so write <code>HS Code / US</code>, not <code>hs code / us</code>. Test with two or three products first. Our guide to <a href="/guides/shopify-csv-hs-code-country-of-origin-import-errors">HS code and country of origin CSV import errors</a> covers what usually goes wrong.</p>
+
+<h2>Which countries need their own code?</h2>
+<p>Start with the places you ship to most. If most of your international orders go to one country, look up its national tariff code for your best sellers and leave the rest on the six-digit code for now.</p>
+<p>Don't build a national code by adding zeros to the six-digit one. The extra digits separate real categories, such as men's from women's or one material from another. Look the code up in the destination's official tariff schedule, or ask a customs broker. For the United States, that schedule is the <a href="https://hts.usitc.gov/">Harmonized Tariff Schedule</a>.</p>
+
+<h2>How Customs Ready handles it</h2>
+<div class="callout">
+<p>Customs Ready is our Shopify app for finding and fixing customs data. It opens inside the Shopify admin and works on variants directly, so there is no file to edit.</p>
+<ol>
+<li>Scan the catalog. The Issues page lists variants with missing or invalid customs data, including variants with no US tariff code.</li>
+<li>Search or filter the list, then tick rows or select everything that matches.</li>
+<li>Choose "Country-specific HS code", pick the country, and enter one code for all the selected variants or a code for each.</li>
+<li>Compare the current and proposed values, approve, and apply. The batch stays in the history and can be undone.</li>
+</ol>
+<p>Country-specific codes are part of the app's Scale plan. The app has no CSV import, so if your codes are already in a spreadsheet, Shopify's own import is the shorter route. HS code suggestions in the app are only suggestions, and you are responsible for the classification.</p>
+<p><a href="https://customs-ready.nir-greencandle.workers.dev/support">Customs Ready help and support</a></p>
+</div>
+
+<h2>Common questions</h2>
+<h3>Can the Shopify bulk editor add country-specific HS codes?</h3>
+<p>No. It has one Harmonized system code column, for the general code. Use the customs information CSV or the variant's own page for codes by country.</p>
+<h3>Do I need a country-specific code for every country I ship to?</h3>
+<p>No. Shopify falls back to the general code when there isn't one for the destination. A national code makes the duty calculation more precise where you have it.</p>
+<h3>Can I type the dots in an HS code?</h3>
+<p>Shopify's own examples include dots, as in 3210.00. In a spreadsheet, digits only is safer, because a code such as 6109.10 can be read as a number and lose its last zero.</p>
+<h3>Is the US code the same as the HS code?</h3>
+<p>The first six digits are. A US HTSUS code adds four more, for 10 digits in total.</p>
+
+<h2>More customs data guides</h2>
+<ul class="actors pairs">
+<li><a href="/guides/shopify-hs-code-country-of-origin-all-variants">Set HS code and country of origin on all variants</a><p>Fill in one product or a whole catalog without opening each variant, and add EU product identifiers in bulk.</p></li>
+<li><a href="/guides/shopify-csv-hs-code-country-of-origin-import-errors">Fix HS code and country of origin CSV import errors</a><p>Which Shopify CSV takes customs data, why codes lose digits in Excel, and how to check a file before you import it.</p></li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap">
+<p>These guides are general information for merchants, not customs or legal advice. HS codes are the merchant's responsibility, so confirm yours with the official tariff or a customs broker. This site is not affiliated with Shopify.</p>
+<ul><li><a href="/">Home</a></li><li><a href="/guides">Guides</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul>
+</div></footer>
+</body>
+</html>

@@ -119,7 +119,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Greencandle Tools</a>
-<nav aria-label="Main"><ul><li><a href="/#tools">Free tools</a></li><li><a href="/#self-serve">Self-serve tools</a></li><li><a href="/#feeds">Data feeds</a></li><li><a href="/#apis">APIs</a></li><li><a href="/#actors">Actors</a></li><li><a href="/#extension">Extension</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/#tools">Free tools</a></li><li><a href="/#self-serve">Self-serve tools</a></li><li><a href="/#feeds">Data feeds</a></li><li><a href="/#apis">APIs</a></li><li><a href="/#actors">Actors</a></li><li><a href="/#extension">Extension</a></li><li><a href="/guides">Guides</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
@@ -175,6 +175,13 @@
 <li><a href="https://app-privacy.greencandle.ai">App Store &amp; Play Store Privacy Compliance Fixer</a><p>Free check of an app's privacy policy and SDK list against Apple guidelines 5.1.1 and 5.1.2 and Google Play Data safety, including account deletion, SDK disclosures, tracking, children, retention and contact details. The $24 one-time pack has a privacy policy ready to host, an App Privacy label checklist and an answer guide for the Data safety form.</p></li>
 <li><a href="https://api-audit.greencandle.ai">OpenAPI &amp; API Security Compliance Scanner</a><p>Free audit of an OpenAPI or Swagger spec against the OWASP API Security Top 10, including missing auth, http servers, sensitive query parameters and unbounded arrays, plus an optional live check of CORS and security headers. The $29 one-time pack has a remediation report, a patched OpenAPI spec and middleware snippets for Cloudflare, Express and FastAPI.</p></li>
 <li><a href="https://shopify-csv.greencandle.ai">Shopify CSV Import Fixer</a><p>Checks Shopify product import CSVs for missing headers, illegal quoting, duplicate option values, broken encoding, scientific-notation barcodes, and invalid enums/prices for free, then repairs what can be safely fixed. $19 one-time.</p></li>
+</ul>
+<h3 class="sub" id="guides">Shopify customs data guides</h3>
+<p>How to get HS codes, country of origin and EU product identifiers onto every variant. <a href="/guides">See all guides</a></p>
+<ul class="actors pairs">
+<li><a href="/guides/shopify-hs-code-country-of-origin-all-variants">Set HS code and country of origin on all variants</a><p>Fill in one product or a whole catalog without opening each variant, and add EU product identifiers in bulk.</p></li>
+<li><a href="/guides/bulk-edit-country-specific-hs-codes-shopify-variants">Bulk edit country-specific HS codes</a><p>How Shopify stores the general code and the codes for individual countries, and how to add them across many variants at once.</p></li>
+<li><a href="/guides/shopify-csv-hs-code-country-of-origin-import-errors">Fix HS code and country of origin CSV import errors</a><p>Which Shopify CSV takes customs data, why codes lose digits in Excel, and how to check a file before you import it.</p></li>
 </ul>
 </div></section>
 
@@ -542,7 +549,7 @@ with urlopen(req, timeout=60) as res:
 </main>
 <footer><div class="wrap">
 <p>The data here comes from public sources: company career boards, public storefronts, SEC EDGAR, DNS, RDAP and public web pages. Samples are snapshots and will drift from the live source. Nothing on this site is investment advice, and it is not affiliated with the SEC or any company listed.</p>
-<ul><li><a href="/">Home</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul>
+<ul><li><a href="/">Home</a></li><li><a href="/guides">Guides</a></li><li><a href="/api-reference">API reference</a></li><li><a href="/form-d-sample">Form D sample</a></li></ul>
 </div></footer>
 </body>
 </html>

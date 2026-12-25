@@ -107,6 +107,19 @@ td.date, table code { white-space: nowrap; }
 .ref h3 { margin-top: 2rem; font-family: inherit; }
 .ref .code { margin-top: 1rem; }
 
+.guide p, .guide > ol, .guide > ul:not(.actors), .guide > .code { max-width: 68ch; }
+.guide h1 { max-width: 24ch; }
+.guide > .scroll { max-width: 56rem; margin-bottom: 1.25rem; }
+.guide > .code { margin-bottom: 1rem; }
+.guide > h3 { margin-top: 1.75rem; }
+.guide li + li { margin-top: .35rem; }
+.guide .actors li + li, .crumbs li + li { margin-top: 0; }
+.crumbs ol { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 1.25rem; padding: 0; font-size: .95rem; color: var(--soft); }
+.crumbs li + li::before { content: "/"; padding: 0 .5rem; }
+.callout { max-width: 46rem; background: var(--mist); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+.callout > :last-child { margin-bottom: 0; }
+.sub { margin-top: 3.5rem; }
+
 footer { background: var(--ink); color: #e4efe6; padding: 2.5rem 0; font-size: .97rem; }
 footer ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
 footer a, footer a:hover { color: #fff; }
