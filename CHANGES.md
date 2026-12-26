@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-25: self-serve tools first, all 20 APIs listed
+
+- `public/index.html`: "Instant Self-Serve Tools", with the Shopify guides block inside it, now sits above "Free tools".
+- `public/index.html`: ten more RapidAPI listings, for all 20 public APIs. The intro, meta descriptions and JSON-LD ItemList now say 20.
+- `public/api-reference.html`: the descriptions now say the page covers 10 of the 20 APIs. The endpoint list itself is unchanged.
+
 ## 2026-12-25: Shopify customs data guides
 
 - `public/guides.html` and `public/guides/`: an index and three guides on HS codes, country of origin and customs CSV imports for Shopify merchants. Plain HTML with JSON-LD and no other scripts, so the CSP in `public/_headers` is unchanged.
