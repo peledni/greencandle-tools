@@ -36,11 +36,17 @@ code b { color: var(--green); }
 .top li a { display: block; padding: .3rem 0; color: var(--ink); text-decoration: none; }
 .top li a:hover, .top a[aria-current] { text-decoration: underline; }
 
-.hero { background: var(--leaf); padding: 3rem 0 4rem; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: start; }
-.pitch p { font-size: 1.2rem; }
-.finder { background: #fff; border-radius: 6px; padding: 1.5rem 1.75rem 1rem; }
-.finder h2 { font-size: 1.4rem; }
+.hero { background: var(--leaf); padding: 2.5rem 0 3rem; }
+.hero h1 { max-width: 18ch; }
+.hero p { font-size: 1.2rem; }
+.hero .links { margin: 0; }
+.jump { border-bottom: 1px solid var(--line); }
+.jump ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; list-style: none; margin: 0; padding: .5rem 0; }
+.jump a { display: block; padding: .4rem 0; font-weight: 600; }
+.group { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.25rem 3rem; margin-top: 2.25rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.group .actors { margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.actors .price { color: var(--green); font-weight: 600; }
+.finder { max-width: 56rem; margin-top: 2rem; background: var(--mist); border-radius: 6px; padding: 1.5rem 1.75rem 1rem; }
 .finder dl { margin: 0; }
 .finder dl div { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--line); }
 .finder dt { font-weight: 600; padding: .15rem 0; }
@@ -125,8 +131,8 @@ footer ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none;
 footer a, footer a:hover { color: #fff; }
 
 @media (max-width: 60rem) {
-  .hero .wrap, .feed, .api, .build { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding: 2rem 0 3rem; }
+  .group, .feed, .api, .build { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: 2rem 0 2.5rem; }
 }
 @media (max-width: 34rem) {
   .finder { padding: 1.25rem 1.25rem .75rem; }
